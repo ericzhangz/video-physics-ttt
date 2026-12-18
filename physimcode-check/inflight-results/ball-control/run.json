@@ -1,0 +1,13 @@
+{
+  "model": "Qwen/Qwen3-VL-2B-Instruct",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "transformers": "4.57.3",
+  "eta": 4.0,
+  "tau": 1.0,
+  "fps": 10,
+  "prefix": 8,
+  "window": 4,
+  "seed": 20261218,
+  "peak_mib": 4378
+}

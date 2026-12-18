@@ -1,0 +1,11 @@
+__pycache__/
+cache/
+outputs/*
+!outputs/report/
+!outputs/open_report/
+!outputs/preflight.json
+!outputs/standalone_run/
+outputs/standalone_run/*
+!outputs/standalone_run/runs.csv
+*.log
+*.log.err
