@@ -1,0 +1,48 @@
+{
+ "122": {
+  "final": {
+   "S11": {
+    "cached": "edit(m=0.5)",
+    "joint": "edit(m=0.5)"
+   },
+   "reset": {
+    "cached": "edit(u0=0.5,v0=0.0)",
+    "joint": "edit(u0=0.5,v0=0.0)"
+   },
+   "previous": {
+    "cached": "edit(u0=0.5,v0=0.0)",
+    "joint": "edit(u0=0.5,v0=0.0)"
+   },
+   "unconstrained_step": {
+    "cached": "edit(m=0.5)",
+    "joint": "edit(m=0.5)"
+   }
+  },
+  "acquisition": {
+   "live": {
+    "cached": [
+     "edit(u0=0.5)",
+     "edit(m=0.5)",
+     "edit(u0=0.5)"
+    ],
+    "joint": [
+     "edit(u0=0.5)",
+     "edit(m=0.5)",
+     "edit(u0=0.5)"
+    ]
+   },
+   "reset": {
+    "cached": [
+     "edit(u0=0.5)",
+     "edit(k=100.0)",
+     "edit(u0=0.5)"
+    ],
+    "joint": [
+     "edit(u0=0.5)",
+     "edit(k=100.0)",
+     "edit(u0=0.5)"
+    ]
+   }
+  }
+ }
+}

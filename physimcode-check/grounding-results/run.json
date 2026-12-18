@@ -1,0 +1,24 @@
+{
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "torch": "2.8.0+cu128",
+ "transformers": "4.57.3",
+ "fp32_output": true,
+ "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "seed": 20261218,
+ "prefix": 12,
+ "last": 60,
+ "temperature": 0.1,
+ "anchor": 0.1,
+ "relative_step": 0.05,
+ "ids": [
+  "020",
+  "021",
+  "022",
+  "070",
+  "071",
+  "072",
+  "120",
+  "121",
+  "122"
+ ]
+}

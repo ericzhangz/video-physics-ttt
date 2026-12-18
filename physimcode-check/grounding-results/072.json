@@ -1,0 +1,954 @@
+{
+ "id": "072",
+ "initial": "spring(k=100.0)",
+ "draft": "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+ "common": {
+  "candidates": [
+   "edit(u0=0.0)",
+   "edit(k=50.0)",
+   "edit(u0=0.0)"
+  ],
+  "codes": [
+   "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+   "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)"
+  ],
+  "chosen": [
+   0,
+   1
+  ],
+  "held": 2,
+  "scores": [
+   -2.4014227390289307,
+   -2.1883578300476074,
+   -2.4014227390289307
+  ],
+  "pair_priorities": [
+   {
+    "i": 0,
+    "j": 1,
+    "norm2": 0.31791460514068604,
+    "priority": 0.03753472497614599
+   },
+   {
+    "i": 0,
+    "j": 2,
+    "norm2": 0.0,
+    "priority": 0.0
+   },
+   {
+    "i": 1,
+    "j": 2,
+    "norm2": 0.31791460514068604,
+    "priority": 0.03753472497614599
+   }
+  ],
+  "selected": [
+   "edit(u0=0.0)",
+   "edit(k=50.0)"
+  ],
+  "errors": [
+   16.548255920410156,
+   22.9980411529541
+  ],
+  "selection_s": 2.1530898000346497,
+  "simulation_and_encoding_s": 0.10739280004054308,
+  "context": "",
+  "training_context": "",
+  "held_unique": false,
+  "observed": 12,
+  "from_frame": 1,
+  "n_source_tokens": 492,
+  "base": "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+  "distinct": true
+ },
+ "write1": {
+  "skip": false,
+  "objective": "paired",
+  "before": [
+   -2.4727022647857666,
+   -2.417562246322632,
+   -2.4207763671875,
+   -2.3184702396392822
+  ],
+  "after": [
+   -2.3923323154449463,
+   -2.497225522994995,
+   -2.4241178035736084,
+   -2.2498514652252197
+  ],
+  "gamma": 0.04716610908508301,
+  "anchor": true,
+  "eta": 0.8326593612423077,
+  "gamma_after": 0.2791595458984375,
+  "align_norm": 1.0652520656585693,
+  "train_relative": [
+   0.049167487770318985,
+   0.05000000074505806
+  ],
+  "delta_norm": 3.440056800842285,
+  "seconds": 1.1391290999599732,
+  "seconds_with_audit": 1.5414996999897994,
+  "held_predicted": 0.07625024765729904,
+  "held_actual": 0.08988547325134277,
+  "ask_alignment": 0.05975883673853776,
+  "held_alignment": 0.016961040689215997,
+  "source_relative": 0.05518835783004761
+ },
+ "costs": [
+  23.095705032348633,
+  16.548255920410156,
+  22.9980411529541
+ ],
+ "base": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+ "pending": {
+  "live": {
+   "begin_ms": 5048.2244,
+   "first_token_ms": 5239.2242,
+   "ready_ms": 5551.7046,
+   "returned_ms": 5604.0036,
+   "text": "edit(u0=0.1)",
+   "patch": "edit(u0=0.1)",
+   "status": "retained",
+   "cancelled": false
+  },
+  "reset": {
+   "begin_ms": 5048.2244,
+   "first_token_ms": 5239.2242,
+   "ready_ms": 5551.7046,
+   "returned_ms": 5604.0036,
+   "text": "edit(u0=0.1)",
+   "patch": "edit(u0=0.1)",
+   "status": "retained",
+   "cancelled": false
+  }
+ },
+ "stream": {
+  "event": null,
+  "arrivals_ms": [
+   5177.4761,
+   5273.0581,
+   5378.3358,
+   5472.4209,
+   5580.1335,
+   5674.7501,
+   5784.3715,
+   5878.8088,
+   5973.9548,
+   6082.6196,
+   6177.5289,
+   6283.9036,
+   6379.2749,
+   6472.0635,
+   6580.9543,
+   6673.6127,
+   6779.7486,
+   6874.4465,
+   6983.8732,
+   7076.7773,
+   7182.9314,
+   7271.3653,
+   7384.1641,
+   7473.4217,
+   7583.4097,
+   7677.4315,
+   7785.9838,
+   7880.5955,
+   7973.0348,
+   8081.8786,
+   8173.1565,
+   8283.6489,
+   8375.2283,
+   8483.9464,
+   8576.6776,
+   8683.2766,
+   8778.1497,
+   8884.5822,
+   8978.7385,
+   9089.4807,
+   9179.9477,
+   9270.2399,
+   9381.7498,
+   9477.4965,
+   9586.6772,
+   9680.6922,
+   9774.2557,
+   9882.5788
+  ],
+  "divergence": 1
+ },
+ "first_selected_ms": 3227.6236,
+ "first_published_ms": 4959.758,
+ "selections": {
+  "fixed": {
+   "candidates": [
+    "edit(u0=0.1)",
+    "edit(m=0.5)",
+    "edit(u0=0.5)"
+   ],
+   "codes": [
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "chosen": [
+    1,
+    2
+   ],
+   "held": 0,
+   "scores": [
+    -2.423851728439331,
+    -2.493523359298706,
+    -2.6216232776641846
+   ],
+   "pair_priorities": [
+    {
+     "i": 0,
+     "j": 1,
+     "norm2": 0.608372151851654,
+     "priority": 0.07485446549061364
+    },
+    {
+     "i": 0,
+     "j": 2,
+     "norm2": 0.08517448604106903,
+     "priority": 0.009219870507356863
+    },
+    {
+     "i": 1,
+     "j": 2,
+     "norm2": 0.7509298324584961,
+     "priority": 0.07581526425206783
+    }
+   ],
+   "selected": [
+    "edit(m=0.5)",
+    "edit(u0=0.5)"
+   ],
+   "errors": [
+    14.783072471618652,
+    22.61261558532715
+   ],
+   "selection_s": 1.6128333999658935,
+   "simulation_and_encoding_s": 0.24138169997604564,
+   "context": "",
+   "training_context": "edit(u0=0.0) rendered error 16.548 | edit(k=50.0) rendered error 22.998\nContinue the current motion analysis.",
+   "held_unique": true,
+   "observed": 60,
+   "from_frame": 1,
+   "n_source_tokens": 490,
+   "base": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "distinct": true
+  },
+  "reset": {
+   "candidates": [
+    "edit(u0=0.1)",
+    "edit(m=0.5)",
+    "edit(u0=0.5)"
+   ],
+   "codes": [
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "chosen": [
+    0,
+    1
+   ],
+   "held": 2,
+   "scores": [
+    -1.583978295326233,
+    -2.212531089782715,
+    -1.9193838834762573
+   ],
+   "pair_priorities": [
+    {
+     "i": 0,
+     "j": 1,
+     "norm2": 1.3489906787872314,
+     "priority": 0.14232476693416082
+    },
+    {
+     "i": 0,
+     "j": 2,
+     "norm2": 0.04416339099407196,
+     "priority": 0.006246635413494339
+    },
+    {
+     "i": 1,
+     "j": 2,
+     "norm2": 1.4561823606491089,
+     "priority": 0.109855676364541
+    }
+   ],
+   "selected": [
+    "edit(u0=0.1)",
+    "edit(m=0.5)"
+   ],
+   "errors": [
+    17.223936080932617,
+    14.783072471618652
+   ],
+   "selection_s": 1.8538917999831028,
+   "simulation_and_encoding_s": 0.20220239995978773,
+   "context": "edit(u0=0.0) rendered error 16.548 | edit(k=50.0) rendered error 22.998\nContinue the current motion analysis.",
+   "training_context": "edit(u0=0.0) rendered error 16.548 | edit(k=50.0) rendered error 22.998\nContinue the current motion analysis.",
+   "held_unique": true,
+   "observed": 60,
+   "from_frame": 1,
+   "n_source_tokens": 532,
+   "base": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "distinct": true
+  },
+  "live": {
+   "candidates": [
+    "edit(u0=0.1)",
+    "edit(m=0.5)",
+    "edit(u0=0.5)"
+   ],
+   "codes": [
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "chosen": [
+    0,
+    1
+   ],
+   "held": 2,
+   "scores": [
+    -1.5742167234420776,
+    -2.2156918048858643,
+    -1.9084631204605103
+   ],
+   "pair_priorities": [
+    {
+     "i": 0,
+     "j": 1,
+     "norm2": 3.4484663009643555,
+     "priority": 0.3610884584778321
+    },
+    {
+     "i": 0,
+     "j": 2,
+     "norm2": 0.1720876842737198,
+     "priority": 0.024499946369305258
+    },
+    {
+     "i": 1,
+     "j": 2,
+     "norm2": 3.3532915115356445,
+     "priority": 0.2513608085222206
+    }
+   ],
+   "selected": [
+    "edit(u0=0.1)",
+    "edit(m=0.5)"
+   ],
+   "errors": [
+    17.223936080932617,
+    14.783072471618652
+   ],
+   "selection_s": 1.834383700042963,
+   "simulation_and_encoding_s": 0.18974550004350021,
+   "context": "edit(u0=0.0) rendered error 16.548 | edit(k=50.0) rendered error 22.998\nContinue the current motion analysis.",
+   "training_context": "edit(u0=0.0) rendered error 16.548 | edit(k=50.0) rendered error 22.998\nContinue the current motion analysis.",
+   "held_unique": true,
+   "observed": 60,
+   "from_frame": 1,
+   "n_source_tokens": 532,
+   "base": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "distinct": true
+  }
+ },
+ "read_live_ms": 14722.0449,
+ "second_selected_ms": 17086.1877,
+ "same_candidates": {
+  "reset_scores": [
+   -1.583978295326233,
+   -2.212531089782715,
+   -1.9193838834762573
+  ],
+  "reset_chosen": [
+   0,
+   1
+  ],
+  "reset_priorities": [
+   {
+    "i": 0,
+    "j": 1,
+    "norm2": 1.3489906787872314,
+    "priority": 0.14232476693416082
+   },
+   {
+    "i": 0,
+    "j": 2,
+    "norm2": 0.04416339099407196,
+    "priority": 0.006246635413494339
+   },
+   {
+    "i": 1,
+    "j": 2,
+    "norm2": 1.4561823606491089,
+    "priority": 0.109855676364541
+   }
+  ],
+  "candidate_tv": 0.0024171584383830824
+ },
+ "write2": {
+  "skip": false,
+  "objective": "paired",
+  "before": [
+   -1.5993726253509521,
+   -2.2187278270721436,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "after": [
+   -1.537068486213684,
+   -2.2373368740081787,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "gamma": 0.012714624404907227,
+  "anchor": false,
+  "eta": 3.5542459486087377,
+  "gamma_after": 0.09362781047821045,
+  "align_norm": 0.20134970545768738,
+  "train_relative": [
+   0.05000000074505806,
+   0.0
+  ],
+  "delta_norm": 3.3407275676727295,
+  "seconds": 1.410613700048998,
+  "seconds_with_audit": 1.8690827999962494,
+  "held_predicted": -0.29899850487709045,
+  "held_actual": -0.026175498962402344,
+  "ask_alignment": -0.04493242206357213,
+  "held_alignment": -0.042982290992179144,
+  "source_relative": 0.04559659585356712
+ },
+ "second_published_ms": 20246.6069,
+ "ranks": {
+  "first": 49.24771499633789,
+  "second": 69.7599105834961,
+  "steps": 1.9992615952585597,
+  "singular_steps": [
+   3.2973965731171204,
+   3.4816123422057874
+  ],
+  "cumulative_norm": 4.903677463531494
+ },
+ "fixed_write": {
+  "skip": false,
+  "objective": "paired",
+  "before": [
+   -2.1978585720062256,
+   -1.9880210161209106,
+   -2.156078577041626,
+   -2.001520872116089
+  ],
+  "after": [
+   -2.1978585720062256,
+   -1.9880210161209106,
+   -2.1723387241363525,
+   -1.9038362503051758
+  ],
+  "gamma": -0.05527985095977783,
+  "anchor": false,
+  "eta": 1.6195369025850526,
+  "gamma_after": 0.058664917945861816,
+  "align_norm": 0.3530818819999695,
+  "train_relative": [
+   0.0,
+   0.05000000074505806
+  ],
+  "delta_norm": 3.625595808029175,
+  "seconds": 1.3805629999842495,
+  "seconds_with_audit": 1.839380000019446
+ },
+ "exchange_write": {
+  "skip": false,
+  "objective": "paired",
+  "before": [
+   -1.5993726253509521,
+   -2.2187278270721436,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "after": [
+   -1.537068486213684,
+   -2.2373368740081787,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "gamma": 0.012714624404907227,
+  "anchor": false,
+  "eta": 3.5542459486087377,
+  "gamma_after": 0.09362781047821045,
+  "align_norm": 0.20134970545768738,
+  "train_relative": [
+   0.05000000074505806,
+   0.0
+  ],
+  "delta_norm": 3.3407275676727295,
+  "seconds": 1.3711909999838099,
+  "seconds_with_audit": 1.841294799989555
+ },
+ "sft_first": {
+  "skip": false,
+  "objective": "sft",
+  "before": [
+   -2.4727022647857666,
+   -2.417562246322632,
+   -2.4207763671875,
+   -2.3184702396392822
+  ],
+  "after": [
+   -2.3179965019226074,
+   -2.432539224624634,
+   -2.3672688007354736,
+   -2.2261974811553955
+  ],
+  "gamma": 0.04716610908508301,
+  "anchor": true,
+  "eta": 7.212459786242223,
+  "gamma_after": 0.2556140422821045,
+  "align_norm": 1.0652520656585693,
+  "train_relative": [
+   0.04857146739959717,
+   0.05000000074505806
+  ],
+  "delta_norm": 3.273681163787842,
+  "seconds": 1.252129300031811,
+  "seconds_with_audit": 1.6378465000307187
+ },
+ "sft_second": {
+  "skip": false,
+  "objective": "sft",
+  "before": [
+   -1.5844669342041016,
+   -2.2294490337371826,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "after": [
+   -1.520503044128418,
+   -2.1337811946868896,
+   -1.5912179946899414,
+   -2.1978585720062256
+  ],
+  "gamma": 0.038341522216796875,
+  "anchor": false,
+  "eta": 17.143215617552425,
+  "gamma_after": 0.0066375732421875,
+  "align_norm": 0.3567802309989929,
+  "train_relative": [
+   0.05000000074505806,
+   0.0
+  ],
+  "delta_norm": 2.2914505004882812,
+  "seconds": 1.3723597000353038,
+  "seconds_with_audit": 1.8395399000146426
+ },
+ "predictions": {
+  "S11": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 22565.9298,
+   "commit_ms": 23337.537
+  },
+  "best_S11": {
+   "code": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)"
+   ],
+   "errors": [
+    14.783072471618652,
+    17.223936080932617,
+    14.783072471618652,
+    16.133607864379883
+   ],
+   "choice": 0
+  },
+  "previous": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 23422.7858,
+   "commit_ms": 24183.6342
+  },
+  "reset": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 24183.7527,
+   "commit_ms": 24897.7242
+  },
+  "S10": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 24899.815,
+   "commit_ms": 25654.4603
+  },
+  "best_S10": {
+   "code": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)"
+   ],
+   "errors": [
+    14.783072471618652,
+    17.223936080932617,
+    14.783072471618652,
+    16.133607864379883
+   ],
+   "choice": 0
+  },
+  "S00": {
+   "code": "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+   "patch": "edit(u0=0.5)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 25721.0384,
+   "commit_ms": 26170.1955
+  },
+  "best_S00": {
+   "code": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "errors": [
+    14.783072471618652,
+    14.783072471618652,
+    22.61261558532715,
+    22.61261558532715
+   ],
+   "choice": 0
+  },
+  "S01": {
+   "code": "spring(m=0.5, u0=0.5, v0=0.0) + hooke(k=100.0)",
+   "patch": "edit(m=0.5,u0=0.5)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 28085.2953,
+   "commit_ms": 28787.0605
+  },
+  "best_S01": {
+   "code": "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.5, v0=0.0) + hooke(k=100.0)"
+   ],
+   "errors": [
+    14.783072471618652,
+    14.783072471618652,
+    22.61261558532715,
+    23.06720542907715
+   ],
+   "choice": 0
+  },
+  "data_live": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+   "patch": "edit(u0=0.1)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 532,
+   "read_ms": 30709.9915,
+   "commit_ms": 31170.4381
+  },
+  "data_reset": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+   "patch": "edit(u0=0.1)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 532,
+   "read_ms": 31170.534,
+   "commit_ms": 31588.5433
+  },
+  "sft": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 570,
+   "read_ms": 35066.0721,
+   "commit_ms": 35850.93
+  },
+  "icl": {
+   "code": "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=50.0)",
+   "patch": "edit(u0=0.1,k=50.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": [
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=50.0)",
+    "spring(m=1.0, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)",
+    "spring(m=0.5, u0=0.0, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.5, v0=0.0) + hooke(k=100.0)",
+    "spring(m=1.0, u0=0.1, v0=0.0) + hooke(k=100.0)"
+   ],
+   "tokens": 579,
+   "read_ms": 35893.3205,
+   "commit_ms": 36608.4862
+  },
+  "draft": {
+   "code": "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)",
+   "executed": [
+    "spring(m=1.0, u0=-0.571, v0=0.0) + hooke(k=100.0)"
+   ],
+   "proposed": []
+  }
+ },
+ "seconds": 36.6086132,
+ "encodes": 16,
+ "generated_tokens": 223,
+ "backward_s": [
+  0.283989500021562,
+  0.28343540005153045,
+  0.2810919000185095,
+  0.28517879999708384,
+  0.28162610001163557,
+  0.2874112999998033,
+  0.28250789997400716,
+  0.281547499995213,
+  0.2784224000060931,
+  0.28103759995428845,
+  0.28602269996190444,
+  0.2897563999867998,
+  0.3432066999957897,
+  0.34818749997066334,
+  0.34241490002023056,
+  0.33882989996345714,
+  0.34097290004137903,
+  0.33901540003716946,
+  0.3438648000010289,
+  0.3393278999719769,
+  0.34191570000257343,
+  0.3530573000316508,
+  0.354152999992948,
+  0.35580139997182414,
+  0.35554370004683733,
+  0.34534409997286275,
+  0.34632090001832694,
+  0.34210589999565855,
+  0.34159300004830584,
+  0.34781950002070516,
+  0.342653900035657,
+  0.3397883999859914,
+  0.3413289000163786,
+  0.34148430003551766,
+  0.34227059996919706,
+  0.39466819999506697,
+  0.284743600001093,
+  0.28451279998989776,
+  0.2830832999898121,
+  0.3407452999963425,
+  0.3453674999764189,
+  0.34036610001930967,
+  0.3405985000426881
+ ],
+ "peak_mib": 5855.93
+}

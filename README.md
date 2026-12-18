@@ -1,8 +1,17 @@
 # Video-to-Physics-Code TTT
 
-我们研究模型一边观察和执行物理程序，一边从执行反馈中学习，能否在同一次解码结束前改变尚未提交的物理代码。
+我们研究一段视频如何变成可执行的物理程序。模型在程序写完前操控自己的仿真副本，利用运动反馈在测试时校准视觉到代码的映射。更新后的模型再决定下一次运行什么。
 
-## Skydive × TTT 的单次生成实验
+## 当前结果　流内物理编码与测试时学习
+
+在固定的 9 条 PhySimCode 视频上，比较两种写入规则。两者都在 2 条上改变了下一批实际试探。加入源片响应约束后，其中一条弹簧视频还出现了从权重到取证、再由取证改变未提交代码的完整路径。但改出的质量值刚刚试过，参数没有多命中。两种规则的闭环首答都命中 6/60 个参数，和同历史重置相同。当前证据支持行为变化，尚未证明能写出更准确的新物理程序。
+
+- [九条配对结果、反例与复现](physimcode-check/GROUNDING.md) · [122 的原始记录](physimcode-check/response-results/122.json)
+- [信息流与试探选择](docs/inflight-jacobian-ttt.md) · [多词似然与梯度推导](docs/transfer.md) · [源片响应约束](docs/response-constraint.md)
+- [权重更新](physimcode-check/grounding.py) · [事件改向和执行](physimcode-check/causal_blocks.py) · [独立评测](physimcode-check/score_grounding.py)
+- [原写入对照表](physimcode-check/grounding-results/summary.csv) · [响应约束对照表](physimcode-check/response-results/summary.csv) · [离线核验](physimcode-check/verify_grounding.py)
+
+## Phase 0　单次解码期间的数字读出
 
 在固定的 9 条 PhySimCode 视频上，冻结 Qwen3-VL-2B-Instruct，将秩一快权重更新接入生成头。即时读取改变了 9/9 条的数字 logits，只有 1/9 条改变实际程序。唯一的变化发生在 BF16 同分时。对相同前缀复算 FP32 输出投影后，两个条件的首位选择在全部 9 条上相同。目前证据支持生成中传递物理反馈，尚未证明稳定的改码收益。
 

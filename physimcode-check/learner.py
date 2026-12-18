@@ -47,6 +47,7 @@ class View:
     grid: torch.Tensor
     features: torch.Tensor
     deep: list
+    residual: torch.Tensor | None = None
 
 
 @dataclass
@@ -134,25 +135,30 @@ class Coder:
         def features(pixel_values, image_grid_thw):
             assert tuple(image_grid_thw.shape) == (len(views), 3)
             # Keep the same bf16 matrix shapes as the single-image encoder.
-            proj = tuple(self.merger.linear_fc2(v.features) for v in views)
+            def project(v):
+                base = self.merger.linear_fc2(v.features)
+                if v.residual is None:
+                    return base
+                return (base.float() + v.residual).to(base.dtype)
+            proj = tuple(project(v) for v in views)
             stacks = [torch.cat(items) for items in zip(*(v.deep for v in views))]
             return proj, stacks
         with patch.object(self.net.model, "get_image_features", features):
             yield inputs
 
     @torch.no_grad()
-    def generate(self, inputs, max_tokens, structure=None):
+    def generate(self, inputs, max_tokens, structure=None, *, sample=False):
         self.net.eval()
         opts = {}
         if structure is not None:
             opts["prefix_allowed_tokens_fn"] = structure.allowed(self.tok, inputs.ids.shape[-1])
-        config = GenerationConfig(do_sample=False, max_new_tokens=max_tokens,
+        config = GenerationConfig(do_sample=sample, max_new_tokens=max_tokens,
                                   eos_token_id=self.tok.eos_token_id, pad_token_id=self.tok.pad_token_id,
                                   use_cache=True)
         with self.visuals(inputs.views) as media:
             seq = self.net.generate(input_ids=inputs.ids, attention_mask=torch.ones_like(inputs.ids),
                                     **media, generation_config=config, use_model_defaults=False,
-                                    do_sample=False, **opts)
+                                    do_sample=sample, **opts)
         continuation = seq[0, inputs.ids.shape[-1]:]
         self.gen_tokens += len(continuation)
         return self.tok.decode(continuation, skip_special_tokens=False).removesuffix(self.tok.eos_token).strip()
