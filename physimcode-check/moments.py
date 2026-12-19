@@ -58,18 +58,29 @@ class ExecutionModel(nn.Module):
         x = torch.cat((keys[:, None].expand(-1, len(t), -1), e.expand(len(keys), -1, -1)), -1)
         return x * (x.shape[-1]/2)**.5
 
+    def hidden(self, keys, base, gate):
+        left, right = F.linear(self.inputs(keys, base), gate).chunk(2, -1)
+        return F.normalize(F.silu(left)*right, dim=-1)
+
+    @torch.no_grad()
+    def increments(self, keys, base, prefix, options):
+        """Differences at a legal choice. A complete keep() is identically zero."""
+        h = self.hidden(keys, base, self.gate)
+        if not prefix:
+            null, = [i for i, word in enumerate(options) if "keep()".startswith(word)]
+            return h - h[null]
+        return h - h.mean(0)
+
     def predict(self, keys, base, active, state, method):
         if method == "lookup":
             old, values, mass = state
             weights = ((keys @ old.T) * keys.shape[-1]**.5 + mass.log()).softmax(-1)
             y = (weights @ values.flatten(1)).reshape(len(keys), len(base), -1)
         else:
-            x = self.inputs(keys, base)
             if method == "linear":
-                h = F.normalize(x, dim=-1)
+                h = F.normalize(self.inputs(keys, base), dim=-1)
             else:
-                left, right = F.linear(x, state[0]).chunk(2, -1)
-                h = F.normalize(F.silu(left)*right, dim=-1)
+                h = self.hidden(keys, base, state[0])
             out = F.linear(h, state[-1])
             mu = out[..., :-1]
             if method == "softplus":
@@ -119,3 +130,31 @@ class ExecutionModel(nn.Module):
         if not meta:
             params = tuple(w.detach() for w in params)
         return params, active, losses
+
+
+class PathWrite:
+    """Minimum-norm fast output layer per simulator time, factored by execution.
+
+    A full path has one target. Repeated or silent interventions do not get
+    separate labels for each of their decoding positions.
+    """
+    @torch.no_grad()
+    def __init__(self, base, paths, executions):
+        if paths.ndim != 3 or paths.shape[:2] != executions.shape[:2] or base.shape != executions.shape[1:]:
+            raise ValueError("expected paths [copy,time,width] and executions [copy,time,feature]")
+        self.base = base
+        self.delta = (executions - base).transpose(0, 1)
+        x = paths.transpose(0, 1)
+        self.dual = torch.linalg.pinv(x @ x.mT, hermitian=True) @ x
+
+    def predict(self, paths, n):
+        if not 0 < n <= len(self.base) or paths.size(1) < n:
+            raise ValueError("query outside the available time window")
+        coefficients = paths[:, :n].transpose(0, 1) @ self.dual[:n].mT
+        response = (coefficients @ self.delta[:n]).transpose(0, 1)
+        return feasible(self.base[:n], response)
+
+    def gain(self, paths, observed):
+        n = len(observed)
+        predicted = self.predict(paths, n)
+        return score(query(self.base[:n], observed), predicted)

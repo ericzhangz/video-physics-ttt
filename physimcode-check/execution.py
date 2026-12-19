@@ -65,6 +65,20 @@ class Decoder(Coder):
     def view(self, frames):
         return self.encode(filmstrip(frames))
 
+    def paths(self, base, policies, tick=None):
+        """As in decode, but each policy sees the cumulative feature of each legal child."""
+        current = [0] * len(policies)
+
+        def wrap(row, choose):
+            def step(prefix, options, logits, keys):
+                children = current[row] + self.inner.increments(keys, base, prefix, options)
+                ix = choose(prefix, options, logits, children)
+                current[row] = children[ix].clone()
+                return ix
+            return step
+        decoded = self.decode([wrap(i, p) for i, p in enumerate(policies)], tick=tick)
+        return [(text, x) for (text, _), x in zip(decoded, current, strict=True)]
+
     def context(self, base, source, sim):
         self.rule = Revision(base)
         self.inputs = self.prepare(f"""{GUIDE}
@@ -79,8 +93,8 @@ or spring(k=stiffness). To remove an existing term use remove(term).""",
         self.allowed = self.rule.allowed(self.tok, self.inputs.ids.size(1))
 
     @torch.no_grad()
-    def decode(self, policies, tick=None):
-        """One KV-cached generation. A policy sees only current legal logits/keys."""
+    def decode(self, policies, tick=None, *, token_ids=False):
+        """One KV-cached generation. Supply legal IDs instead of legacy keys on internal reads."""
         from transformers import GenerationConfig
         # Keep both paired and single reads at batch two. BF16 hidden states can
         # change with the GEMM shape. A spare row never calls the real policy.
@@ -114,7 +128,7 @@ or spring(k=stiffness). To remove an existing term use remove(term).""",
                     actions = torch.tensor(legal, device=h.device)
                     rows = self.output.index_select(0, actions).float()
                     logits = rows @ h[row].float()
-                    k = self.inner.keys(h[row].expand_as(rows), rows)
+                    k = actions if token_ids else self.inner.keys(h[row].expand_as(rows), rows)
                     prefix = self.tok.decode(input_ids[row, ids.size(1):].tolist(), skip_special_tokens=True)
                     choices = [self.tok.decode([a]) for a in legal]
                     ix = policy(prefix, choices, logits, k)

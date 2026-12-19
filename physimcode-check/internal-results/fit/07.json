@@ -1,0 +1,51 @@
+{
+  "id": "121",
+  "seed": 20261347,
+  "focus": "joint",
+  "initial": "ball(v0=1.0,angle=45.0)",
+  "anchor": "ball(v0=1.0,angle=45.0)",
+  "draft": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+  "base": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+  "structure_gain": -0.13600745797157288,
+  "support": [
+    {
+      "patch": "pendulum(L=2.0)",
+      "code": "pendulum(L=2.0, m=1.0, theta0=-1.212, omega0=0.0)",
+      "changed": true
+    },
+    {
+      "patch": "edit(e=0.9)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+      "changed": true
+    }
+  ],
+  "actions": [
+    "edit(angle=60.0)",
+    "edit(angle=60.0)"
+  ],
+  "answers": [
+    "edit(angle=30.0,v0=0.8)",
+    "edit(angle=18.0)"
+  ],
+  "rewards": [
+    -0.0023975444491952658,
+    0.047246430069208145
+  ],
+  "actor_grad": 0.0,
+  "code_grad": 0.0020785375963896513,
+  "grad": 0.0020785375963896513,
+  "logp_probe": [
+    -2.1406517028808594,
+    -2.1406517028808594
+  ],
+  "logp_code": [
+    -7.194821357727051,
+    -5.984875202178955
+  ],
+  "replay_error": 0.0,
+  "last_frame": 48,
+  "step": 7,
+  "metric_norm": 1.5496258735656738,
+  "seconds": 6.697,
+  "peak_mib": 4589.6
+}

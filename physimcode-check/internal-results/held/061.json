@@ -1,0 +1,404 @@
+{
+  "id": "061",
+  "initial": "ball(v0=1.0,angle=45.0)",
+  "anchor": "ball(v0=1.0,angle=45.0)",
+  "draft": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+  "base": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+  "structure_gain": -0.034629859030246735,
+  "support": [
+    {
+      "patch": "pendulum(L=2.0)",
+      "code": "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+      "changed": true
+    },
+    {
+      "patch": "edit(e=0.9)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+      "changed": true
+    }
+  ],
+  "redirect": {
+    "frame": 16,
+    "partial": [
+      "edit(angle",
+      "edit(angle"
+    ],
+    "executed": false
+  },
+  "timeline": {
+    "probe": {
+      "at": [
+        16,
+        18,
+        20,
+        21,
+        23,
+        24
+      ],
+      "evidence": [
+        [
+          0.6230779886245728,
+          0.038298387080430984
+        ],
+        [
+          0.6230779886245728,
+          0.038298387080430984
+        ],
+        [
+          1.0503044128417969,
+          0.035961855202913284
+        ],
+        [
+          1.0503044128417969,
+          0.035961855202913284
+        ],
+        [
+          1.0503044128417969,
+          0.035961855202913284
+        ],
+        [
+          1.238417625427246,
+          0.038035716861486435
+        ]
+      ],
+      "error": 2.384185791015625e-07,
+      "distinct_writes": 3
+    },
+    "answer": {
+      "at": [
+        36,
+        38,
+        40,
+        41,
+        43,
+        44
+      ],
+      "evidence": [
+        [
+          1.6010453701019287,
+          0.03661256283521652,
+          0.10896879434585571
+        ],
+        [
+          1.6010453701019287,
+          0.03661256283521652,
+          0.10896879434585571
+        ],
+        [
+          1.7778124809265137,
+          0.036105070263147354,
+          0.13642367720603943
+        ],
+        [
+          1.7778124809265137,
+          0.036105070263147354,
+          0.13642367720603943
+        ],
+        [
+          1.7778124809265137,
+          0.036105070263147354,
+          0.13642367720603943
+        ],
+        [
+          2.1686019897460938,
+          0.03579935431480408,
+          0.16803744435310364
+        ]
+      ],
+      "error": 2.4586915969848633e-07,
+      "distinct_writes": 3
+    }
+  },
+  "comparison": {
+    "actor": {
+      "delayed": {
+        "decisions": 6,
+        "tv": 0.0012016401817801503,
+        "max_logit": 0.2579154968261719,
+        "changed": false
+      },
+      "identity": {
+        "decisions": 6,
+        "tv": 0.00037724402577787863,
+        "max_logit": 0.1096954345703125,
+        "changed": false
+      },
+      "joint": {
+        "decisions": 6,
+        "tv": 0.0006499916286626014,
+        "max_logit": 0.13541412353515625,
+        "changed": false
+      },
+      "stale": {
+        "decisions": 6,
+        "tv": 0.0006248634892488022,
+        "max_logit": 0.08974456787109375,
+        "changed": false
+      }
+    },
+    "code": {
+      "delayed": {
+        "decisions": 6,
+        "tv": 0.0,
+        "max_logit": 0.0,
+        "changed": false
+      },
+      "identity": {
+        "decisions": 6,
+        "tv": 0.0007703852681464526,
+        "max_logit": 0.07778167724609375,
+        "changed": false
+      },
+      "joint": {
+        "decisions": 6,
+        "tv": 0.0011482903038257202,
+        "max_logit": 0.3417625427246094,
+        "changed": false
+      },
+      "stale": {
+        "decisions": 6,
+        "tv": 0.0005875834443116457,
+        "max_logit": 0.3785247802734375,
+        "changed": false
+      },
+      "reset": {
+        "decisions": 6,
+        "tv": 0.002201267358364382,
+        "max_logit": 0.6360397338867188,
+        "changed": false
+      },
+      "frozen": {
+        "decisions": 6,
+        "tv": 0.002201267358364382,
+        "max_logit": 0.6360397338867188,
+        "changed": false
+      },
+      "withhold": {
+        "decisions": 6,
+        "tv": 0.00031538111612583464,
+        "max_logit": 0.08055496215820312,
+        "changed": false
+      }
+    }
+  },
+  "readout": {
+    "probe": {
+      "at": 16,
+      "norm": 0.06873571872711182,
+      "seen": [
+        {
+          "patch": "pendulum(L=2.0)",
+          "target": 0.6230779886245728,
+          "linear": 0.6230779886245728,
+          "native": 0.6253337860107422
+        },
+        {
+          "patch": "edit(e=0.9)",
+          "target": 0.038298387080430984,
+          "linear": 0.03829839825630188,
+          "native": -0.011417388916015625
+        }
+      ],
+      "next_patch": "edit(angle=30.0)",
+      "next_native": 0.018440306186676025
+    },
+    "answer": {
+      "at": 36,
+      "norm": 0.1779020130634308,
+      "seen": [
+        {
+          "patch": "pendulum(L=2.0)",
+          "target": 1.6010453701019287,
+          "linear": 1.6010456085205078,
+          "native": 1.6167049407958984
+        },
+        {
+          "patch": "edit(e=0.9)",
+          "target": 0.03661256283521652,
+          "linear": 0.03661239892244339,
+          "native": 0.037674903869628906
+        },
+        {
+          "patch": "edit(angle=30.0)",
+          "target": 0.10896879434585571,
+          "linear": 0.10896871984004974,
+          "native": 0.07739037275314331
+        }
+      ],
+      "next_patch": "edit(angle=30.0)",
+      "next_native": 0.07739037275314331
+    }
+  },
+  "probes": {
+    "live": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065,
+      "new_motion": true
+    },
+    "delayed": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065,
+      "new_motion": true
+    },
+    "identity": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065,
+      "new_motion": true
+    },
+    "joint": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065,
+      "new_motion": true
+    },
+    "stale": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065,
+      "new_motion": true
+    }
+  },
+  "predictions": {
+    "draft": {
+      "patch": "ball(v0=1.0,angle=45.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": []
+    },
+    "anchor": {
+      "patch": "ball(v0=1.0,angle=45.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)"
+      ],
+      "proposed": []
+    },
+    "live": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "delayed": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "identity": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "joint": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "stale": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "reset": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "frozen": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    },
+    "withhold": {
+      "patch": "edit(angle=30.0)",
+      "code": "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)",
+      "executed": [
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4)",
+        "pendulum(L=2.0, m=1.0, theta0=-1.044, omega0=0.0)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=45.0, x0=0.0, y0=0.4) + bounce(e=0.9)",
+        "ball(m=1.0, r=0.2, v0=1.0, angle=30.0, x0=0.0, y0=0.4)"
+      ],
+      "proposed": [],
+      "joint": 0.02662738971412182,
+      "motion": 0.04767632856965065
+    }
+  },
+  "seconds": 8.608,
+  "peak_mib": 4556.3
+}

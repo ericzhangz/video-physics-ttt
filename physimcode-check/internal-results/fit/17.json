@@ -1,0 +1,51 @@
+{
+  "id": "122",
+  "seed": 20261387,
+  "focus": "motion",
+  "initial": "spring(k=100.0)",
+  "anchor": "spring(k=100.0)",
+  "draft": "spring(m=1.0, u0=1.037, v0=0.0) + hooke(k=100.0)",
+  "base": "spring(m=1.0, u0=1.037, v0=0.0) + hooke(k=100.0)",
+  "structure_gain": -0.2789497971534729,
+  "support": [
+    {
+      "patch": "ball(v0=2.0,angle=0.0)",
+      "code": "ball(m=1.0, r=0.2, v0=2.0, angle=0.0, x0=0.0, y0=0.4)",
+      "changed": true
+    },
+    {
+      "patch": "edit(b=0.01)",
+      "code": "spring(m=1.0, u0=1.037, v0=0.0) + hooke(k=100.0) + drag(b=0.01)",
+      "changed": true
+    }
+  ],
+  "actions": [
+    "edit(k=50.0)",
+    "edit(m=1.0,u0=1.037)"
+  ],
+  "answers": [
+    "edit(b=0.0)",
+    "edit(k=100.0,u0=1.037)"
+  ],
+  "rewards": [
+    0.0,
+    0.0
+  ],
+  "actor_grad": 0.0,
+  "code_grad": 0.0,
+  "grad": 0.0,
+  "logp_probe": [
+    -2.4940872192382812,
+    -1.2745306491851807
+  ],
+  "logp_code": [
+    -2.4740376472473145,
+    -2.167734146118164
+  ],
+  "replay_error": 0.0,
+  "last_frame": 48,
+  "step": 17,
+  "metric_norm": 2.285020589828491,
+  "seconds": 7.259,
+  "peak_mib": 4589.6
+}

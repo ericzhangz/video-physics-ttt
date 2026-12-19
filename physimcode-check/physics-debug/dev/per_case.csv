@@ -1,0 +1,10 @@
+id,label,source,kind,valid,reason,correct_kind,hits,total,matched,dino,xclip,tail_error,novel_execution,novel_proposal,novel_mechanism,new_hits,first_hits,unproposed_hits,first_unproposed_hits,unseen_values,unproposed_values,recombination,family_hits,hit_fields,unseen_fields,unproposed_fields,first_hits_fields,first_unproposed_hits_fields
+020,retain,scipy/simple_pendulum/124,pendulum,1,,1,3,7,4,0.96592116355896,0.9539315700531006,11.013854026794434,0,0,0,0,0,0,0,0,0,0,3,L m theta0,,,,
+021,retain,scipy/projectile_bounce/225,ball,1,,1,1,8,6,0.9194129109382629,0.8184788823127747,10.859247207641602,0,0,0,0,0,0,0,0,0,0,1,x0,,,,
+022,retain,scipy/single_spring/132,spring,1,,1,1,5,4,0.9706506729125977,0.9626115560531616,22.669795989990234,0,0,0,0,0,0,0,0,0,0,1,m,,,,
+070,retain,scipy/simple_pendulum/237,pendulum,1,,1,1,7,4,0.9562046527862549,0.9621739387512207,10.501201629638672,0,0,0,0,0,0,0,0,0,0,1,theta0,,,,
+071,retain,scipy/projectile_bounce/399,pendulum,1,,0,0,8,2,0.6506367921829224,0.7703225612640381,17.728370666503906,0,0,0,0,0,0,0,0,0,0,0,,,,,
+072,retain,scipy/single_spring/249,ball,1,,0,0,5,2,0.6174463033676147,0.7005190849304199,22.473098754882812,0,0,0,0,0,0,0,0,0,0,0,,,,,
+120,retain,scipy/simple_pendulum/384,pendulum,1,,1,0,7,4,0.9128555655479431,0.9560121297836304,8.921792984008789,0,0,0,0,0,0,0,0,0,0,0,,,,,
+121,retain,scipy/projectile_bounce/559,ball,1,,1,3,8,6,0.9090624451637268,0.9112995862960815,14.017727851867676,0,0,0,0,0,0,0,0,0,0,3,m theta0_deg x0,,,,
+122,retain,scipy/single_spring/408,ball,1,,0,0,5,2,0.5931715965270996,0.6853794455528259,23.877920150756836,0,0,0,0,0,0,0,0,0,0,0,,,,,

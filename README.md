@@ -2,7 +2,15 @@
 
 我们研究一段视频如何变成可执行的物理程序。模型在程序写完前操控自己的仿真副本，利用运动反馈在测试时校准视觉到代码的映射。更新后的模型再决定下一次运行什么。
 
-## 当前结果　执行反馈能否改善未完成的程序
+## 当前结果　把快权重写入 VLM 并学习更新方式
+
+在冻结的 Qwen3-VL-2B 最后一层注意力输出投影前加入分头快权重。用 9 道 PhySimCode 开发题训练写入度量，另用 6 道隔离题比较后续物理编码和自主试探。六次实时改口全部撤回了尚未提交的代码。即时读取和延迟读取的主动试探相同，同历史重置也没有改变首答，各组均命中 8/40 个参数，首次新命中为零。共享结构对照修复了两次家族误判。现有结果支持流内读写与撤销，尚无学习改善物理编码的证据。
+
+- [推导、交互窗口与复现](physimcode-check/INTERNAL.md) · [上一轮的物理取证诊断](physimcode-check/PHYSICS_DEBUG.md)
+- [写入算子](physimcode-check/physical_write.py) · [注意力层挂载](physimcode-check/internal.py) · [外环训练](physimcode-check/fit_internal.py) · [可打断播放](physimcode-check/live_internal.py)
+- [逐题配对](physimcode-check/internal-results/paired.csv) · [逐词分差](physimcode-check/internal-results/decisions.csv) · [非线性误差分解](physimcode-check/internal-results/shifts.csv)
+
+## 前期结果　执行反馈能否改善未完成的程序
 
 在 9 题开发和 30 题验证中，模型用物理副本的执行后果更新内部预测器，再让新到视频帧改变逐词读数。验证集有 17 个未执行且不同轨的第三候选，非线性内模型的收益符号命中 8 个，同键查表命中 11 个。即时读取在 2 题改变了启动的副本，30 份首答均与延迟读取及同历史重置相同，参数命中 18/200。第一阶段未过方向门槛，外环训练未启动。
 
