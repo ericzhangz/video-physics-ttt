@@ -34,8 +34,15 @@ def canonical(program):
 def novelty(program, matched, prediction, gt, ep, correct_kind):
     """Count new *values* and first successful GT fields within the correct family."""
     fields, terms = canonical(program)
+    # Replacement constructors supply defaults. Only their explicit arguments
+    # can be credited as newly written fields.
+    written = fields.keys()
+    patch = prediction.get("patch") or ""
+    if patch.startswith(("ball(", "pendulum(", "spring(")):
+        from edits import kwargs
+        written = kwargs(patch)[1].keys() & fields.keys()
     seen, prior_terms, prior_hits = [], set(), set()
-    correct = [m for m in matched if correct_kind and m["within_20pct"] and m["pred_name"] in fields]
+    correct = [m for m in matched if correct_kind and m["within_20pct"] and m["pred_name"] in written]
     counts = dict(hit_fields=" ".join(sorted(m["gt_name"] for m in matched if m["within_20pct"])))
     for history, flag, new, first in (("executed", NOVEL[0], *FRESH[:2]),
                                       ("proposed", NOVEL[1], *FRESH[2:])):
@@ -53,7 +60,7 @@ def novelty(program, matched, prediction, gt, ep, correct_kind):
             older = ep.evaluate_pair(gt, report)
             prior_hits.update(m["gt_name"] for m in older["matched"] if m["within_20pct"])
         counts[flag] = int(fields not in seen)
-        unseen = sorted(k for k, v in fields.items() if all(p.get(k) != v for p in seen))
+        unseen = sorted(k for k in written if all(p.get(k) != fields[k] for p in seen))
         prefix = "unseen" if history == "executed" else "unproposed"
         counts[prefix+"_values"] = len(unseen)
         counts[prefix+"_fields"] = " ".join(unseen)
@@ -112,9 +119,9 @@ def write(path, rows):
         writer.writerows(rows)
 
 
-def score(folder):
-    cases = {sid: read(folder / f"{sid}.json") for sid in SMALL}
-    labels = list(cases[SMALL[0]]["predictions"])
+def score(folder, ids=SMALL, *, bf16_dino=False):
+    cases = {sid: read(folder / f"{sid}.json") for sid in ids}
+    labels = list(cases[ids[0]]["predictions"])
     for sid, case in cases.items():
         if not labels or case["id"] != sid or set(case["predictions"]) != set(labels):
             raise ValueError(f"unpaired predictions for {sid}")
@@ -131,18 +138,29 @@ def score(folder):
 
     catalog = read(CACHE/"judge"/"index.json")
     index = {r["id"]: r["rel"] for r in catalog}
-    if len(index) != len(catalog) or len({index[i] for i in SMALL}) != len(SMALL):
+    if len(index) != len(catalog) or len({index[i] for i in ids}) != len(ids):
         raise ValueError("duplicate benchmark input")
     torch.set_num_threads(3)
     device = torch.device("cuda")
     dino = vs.DinoEncoder(device, str(MODELS/"dinov2-base"))
     xclip = vs.XClipEncoder(device, str(MODELS/"xclip-base-patch16"))
+    if bf16_dino:
+        dino.model.bfloat16().requires_grad_(False)
 
+    @torch.no_grad()
     def features(path):
         a, b = (vs.read_video_uniform(path, n) for n in (vs.DINO_FRAMES, vs.XCLIP_FRAMES))
         if a is None or b is None:
             raise ValueError(f"video decode failed: {path}")
-        return dino.encode(a), xclip.encode(b)
+        if bf16_dino:
+            from PIL import Image
+            from torch.nn.functional import normalize
+            pixels = dino.proc(images=[Image.fromarray(f) for f in a], return_tensors="pt").pixel_values
+            pooled = dino.model(pixels.to(device, torch.bfloat16)).pooler_output.float()
+            vec = normalize(normalize(pooled, dim=-1).mean(0), dim=0).cpu().numpy()
+        else:
+            vec = dino.encode(a)
+        return vec, xclip.encode(b)
 
     rows, rendered = [], {}
     with TemporaryDirectory() as tmp:

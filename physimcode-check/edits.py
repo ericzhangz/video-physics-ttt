@@ -129,3 +129,38 @@ class Grammar:
                 raise ValueError("empty physical grammar at "+suffix)
             return sorted({first(s) for s in choices})
         return options
+
+
+class Revision(Grammar):
+    """An edit, a new physical family or removal of an optional term."""
+    def __init__(self, base):
+        super().__init__(base)
+        from mechanics import LEGAL, TERMS
+        self.remove = {f"remove({t})": TERMS[t] for t in LEGAL[base.kind]
+                       if TERMS[t][0] in base.values}
+        self.starts = {"edit(": None, **{s: k for s, k in INITIAL.items() if k != base.kind}}
+
+    def next(self, text):
+        if text.endswith(")"):
+            return None
+        for start, kind in self.starts.items():
+            if text.startswith(start):
+                if kind is None:
+                    return super().next(text[len(start):])
+                return Grammar().next(text)
+        return [s[len(text):] for s in (*self.starts, *self.remove, "keep()") if s.startswith(text)]
+
+    def execute(self, text, origin):
+        if text == "keep()":
+            return self.base
+        if text in self.remove:
+            return Program(self.base.kind, {k:v for k,v in self.base.values.items()
+                                            if k not in self.remove[text]})
+        if text.startswith("edit("):
+            return apply(self.base, text)
+        from inflight import base_program
+        kind, data = kwargs(text)
+        if kind not in self.starts.values() or kind is None:
+            raise ValueError("not a family switch")
+        init = base_program(kind, data[SCALE[kind]], origin)
+        return Program(kind, init.values | data)

@@ -302,11 +302,13 @@ def save(path, data):
     tmp.replace(path)
 
 
-def draft(model, frames):
+def draft(model, frames, origin=None):
     request = model.prepare(TAG+"\n"+INITIAL, [model.view(frames)])
     text = model.generate(request, 40, Grammar())
     kind, params = kwargs(text)
-    base = base_program(kind, params[SCALE[kind]], centroid(frames[0]))
+    if origin is None:
+        origin = centroid(frames[0])
+    base = base_program(kind, params[SCALE[kind]], origin)
     obj = type(base)(kind, base.values | params)
     return text, obj
 
